@@ -13,6 +13,9 @@ OUTPUT_PATH = "/output/entry.txt"
 
 
 def main():
+    # Self-check against the gate before writing: one sentence, 1-160 chars.
+    assert 1 <= len(LINE) <= 160, "line must be 1-160 characters"
+    assert LINE.count(".") == 1 and LINE.endswith("."), "line must be one sentence"
     os.makedirs("/output", exist_ok=True)
     # Write the file directly (no tempfile + rename) so its mode is
     # readable by the grader, then set it explicitly.
